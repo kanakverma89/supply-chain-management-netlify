@@ -1,4 +1,4 @@
-import type { AuthProfile, AuthResponse, SessionPayload, UserRole } from "@/types";
+import type { AuthProfile, AuthResponse, UserRole } from "@/types";
 
 type LoginInput = {
   email: string;
@@ -34,9 +34,7 @@ export const loginRequest = (input: LoginInput) =>
   request<AuthResponse>({ action: "login", ...input });
 
 export const signupRequest = (input: SignupInput) =>
-  request<{ message: string; session: SessionPayload | null }>(
-    { action: "signup", ...input },
-  );
+  request<AuthResponse>({ action: "signup", ...input });
 
 export const refreshSessionRequest = (refreshToken: string) =>
   request<AuthResponse>({ action: "refresh", refreshToken });

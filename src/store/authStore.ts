@@ -72,9 +72,13 @@ export const useAuthStore = create<AuthState>()(
       signup: async (email, password, fullName, role, companyName) => {
         set({ loading: true, error: null });
         try {
-          await signupRequest({ email, password, fullName, role, companyName });
-          set({ loading: false });
-          await get().login(email, password);
+          const response = await signupRequest({ email, password, fullName, role, companyName });
+          set({
+            session: response.session,
+            profile: response.profile,
+            loading: false,
+            initialized: true,
+          });
         } catch (error) {
           set({
             loading: false,
